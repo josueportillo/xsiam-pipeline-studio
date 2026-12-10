@@ -1,15 +1,63 @@
 {
   "source": "Cortex Documentation Portal MCP (https://cortex-docs.paloaltonetworks.com/~gitbook/mcp)",
-  "lastSync": null,
+  "lastSync": "2026-12-10T02:31:48.337Z",
   "pages": [
-    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-data-pipelines" },
-    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/optimize-data-management-in-cortex-xsiam" },
-    { "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/switch" },
-    { "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/fields" },
-    { "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/filter" },
-    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/cortex-agentix-xql/get-started-with-xql/supported-operators" },
-    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/administration-and-troubleshooting/overview-of-data-ingestion-metrics" }
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-data-pipelines",
+      "file": "data-management__configure-data-pipelines.md",
+      "sha256": "6497aeeb2d3843d592ff88b9d111a5694c3989dc3010f5b022a8d5d0ee517139",
+      "changedAt": "2026-12-10T02:31:41.767Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/optimize-data-management-in-cortex-xsiam",
+      "file": "data-management__optimize-data-management-in-cortex-xsiam.md",
+      "sha256": "410b7a9b6bc0edd7cd7fa70ef04367e5f2022d397e7b7cc38dde8bcf48f62372",
+      "changedAt": "2026-12-10T02:31:42.279Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/switch",
+      "file": "stages__switch.md",
+      "sha256": "4633a68a6a62a5d5abc257e4557b9ead4fd52d4121251618a871f4cfb4000838",
+      "changedAt": "2026-12-10T02:31:42.734Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/fields",
+      "file": "stages__fields.md",
+      "sha256": "adcb1b2ee0f39e8a29df2b5e6fc6679654ebc2f12f939aa55c932c0b0d6be703",
+      "changedAt": "2026-12-10T02:31:43.068Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/filter",
+      "file": "stages__filter.md",
+      "sha256": "500d9af708dec73e482ae6bfd436f36775ce5d2be8e4fd073e50d46941d89c61",
+      "changedAt": "2026-12-10T02:31:43.470Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/cortex-agentix-xql/get-started-with-xql/supported-operators",
+      "file": "get-started-with-xql__supported-operators.md",
+      "sha256": "ed73a5a00ad566cafe10b4ed28e6e5611d00ba6476154aeae3bf8a1c67d82b91",
+      "changedAt": "2026-12-10T02:31:44.097Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/administration-and-troubleshooting/overview-of-data-ingestion-metrics",
+      "file": "administration-and-troubleshooting__overview-of-data-ingestion-metrics.md",
+      "sha256": "cf6bb05ec04516b689c151c7ef3b6de8c6ba7ae80a5d0a690f77daf132c9f124",
+      "changedAt": "2026-12-10T02:31:44.760Z"
+    }
   ],
-  "watchSearches": ["Data Pipeline filter rule", "Data Pipelines destination", "data sampling ratio", "Data Pipeline license GB savings"],
-  "discovered": []
+  "watchSearches": [
+    "Data Pipeline filter rule",
+    "Data Pipelines destination",
+    "data sampling ratio",
+    "Data Pipeline license GB savings"
+  ],
+  "discovered": [
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam-developer-guide/cortex-xsiam-development-guide/integrations-and-scripts/create-a-sample-integration",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam-developer-guide/cortex-xsiam-development-guide/integrations-and-scripts/create-a-sample-integration/define-sample-integration-settings",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/cloud-security/cortex-cloud-data-classification",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/cloud-security/cortex-cloud-data-classification/how-to-disable-and-enable-data-patterns-in-data-classification",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/vendor-specific-data-sources-and-connectors/cribl/ingest-data-from-cribl",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/asset-management/asset-classes/code-and-ci-cd-assets/ci-cd-pipeline-assets",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses"
+  ]
 }
