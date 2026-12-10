@@ -1,7 +1,7 @@
 # Knowledge base refresh 2026-12-10
 
 Changed pages (1):
-- https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-cortex-data-lake-tier
+- https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-data-source (alert reference: 32 data sources)
 
 New related pages not tracked yet (7):
 - https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/asset-management/asset-classes/code-and-ci-cd-assets/ci-cd-pipeline-assets
