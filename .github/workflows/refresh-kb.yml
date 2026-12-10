@@ -1,0 +1,35 @@
+name: Refresh docs knowledge base
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: kb
+        run: node scripts/refresh-kb.mjs
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain kb)" ]; then
+            git config user.name "kb-refresh-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add kb
+            git commit -m "docs(kb): refresh Cortex docs mirror"
+            git push
+          fi
+      - name: Open review issue when pages changed
+        if: steps.kb.outputs.changed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Docs changed: review curated XSIAM rules ($(date -u +%F))" --body-file kb/CHANGES.md

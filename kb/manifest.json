@@ -1,0 +1,15 @@
+{
+  "source": "Cortex Documentation Portal MCP (https://cortex-docs.paloaltonetworks.com/~gitbook/mcp)",
+  "lastSync": null,
+  "pages": [
+    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-data-pipelines" },
+    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/optimize-data-management-in-cortex-xsiam" },
+    { "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/switch" },
+    { "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/fields" },
+    { "url": "https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/filter" },
+    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/cortex-agentix-xql/get-started-with-xql/supported-operators" },
+    { "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/administration-and-troubleshooting/overview-of-data-ingestion-metrics" }
+  ],
+  "watchSearches": ["Data Pipeline filter rule", "Data Pipelines destination", "data sampling ratio", "Data Pipeline license GB savings"],
+  "discovered": []
+}
