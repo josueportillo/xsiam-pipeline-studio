@@ -18,7 +18,7 @@ export default function App() {
 
   const analyses = useMemo(() => {
     const m = new Map<string, SourceAnalysis>();
-    ws?.sources.forEach((s) => m.set(s.id, analyzeSource(s)));
+    ws?.sources.forEach((s) => m.set(s.id, analyzeSource(s, ws.countLakeAsSavings)));
     return m;
   }, [ws]);
 
@@ -123,7 +123,7 @@ export default function App() {
                   })}
                 </div>
                 {activeSource ? (
-                  <SourceEditor key={activeSource.id} source={activeSource}
+                  <SourceEditor key={activeSource.id} source={activeSource} countLakeAsSavings={ws.countLakeAsSavings}
                     onChange={(s) => store.upsertSource(ws.id, s)}
                     onDelete={() => { store.deleteSource(ws.id, activeSource.id); setActiveSourceId(null); }} />
                 ) : (

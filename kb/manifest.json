@@ -43,6 +43,9 @@
       "file": "administration-and-troubleshooting__overview-of-data-ingestion-metrics.md",
       "sha256": "cf6bb05ec04516b689c151c7ef3b6de8c6ba7ae80a5d0a690f77daf132c9f124",
       "changedAt": "2026-12-10T02:31:44.760Z"
+    },
+    {
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-cortex-data-lake-tier"
     }
   ],
   "watchSearches": [

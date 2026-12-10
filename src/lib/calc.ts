@@ -1,6 +1,6 @@
 import { parseSample, fieldStats, type ParsedEvent, type FieldStat } from './parse';
-import type { DataSource, DropCondition, Workspace } from './types';
-import { splitList } from './xql';
+import type { DataSource, DropCondition, Pipeline, Workspace } from './types';
+import { splitList, activeConditions } from './xql';
 import { isSystemField } from '../kb/xsiam';
 
 export const BYTES_PER_GB = 1e9; // decimal GB, as used by metrics_source conversions in this app
@@ -44,10 +44,24 @@ export function matches(e: ParsedEvent, c: DropCondition): boolean {
 export interface EventResult {
   index: number;
   before: number;
-  after: number; // bytes ingested for this event (0 if dropped)
-  droppedByCondition: boolean;
+  after: number; // bytes ingested for this event by this pipeline (0 if filtered out)
+  filteredOut: boolean;
   removedFieldBytes: number;
   raw: string;
+}
+
+export interface PipelineAnalysis {
+  pipeline: Pipeline;
+  perEvent: EventResult[];
+  keptEvents: number;
+  afterFilterBytes: number;
+  afterBytes: number; // after sampling
+  removedFieldBytes: number; // bytes of filtered fields in kept events
+  filteredEventBytes: number;
+  share: number; // afterBytes / source raw bytes
+  ingestedGBday: number;
+  removedFieldsGBday: number;
+  samplingGBday: number;
 }
 
 export interface SourceAnalysis {
@@ -57,25 +71,33 @@ export interface SourceAnalysis {
   stats: FieldStat[];
   allFields: string[];
   numericFields: Set<string>;
-  perEvent: EventResult[];
+  pipelines: PipelineAnalysis[];
   eventCount: number;
   beforeBytes: number;
-  afterFilterBytes: number; // after drops + field removal
-  afterBytes: number; // after sampling
-  removedFieldBytes: number; // bytes of filtered fields in kept events
-  droppedEventBytes: number;
-  droppedEventCount: number;
-  savedBytes: number;
-  reduction: number; // 0..1
+  ingestedBytes: number; // sum over pipelines (duplicates count twice)
+  analyticsBytes: number;
+  lakeBytes: number;
+  unassignedBytes: number;
+  droppedBytes: number; // raw - ingested, floored at 0
+  removedFieldBytes: number;
+  orphanEvents: number; // kept by no pipeline (fully dropped)
+  orphanBytes: number;
+  duplicatedEvents: number; // kept by two or more pipelines
+  savedBytes: number; // per the savings model (drop only, or drop + Data Lake)
+  reduction: number; // savedBytes / beforeBytes
   avgEventBefore: number;
-  avgEventAfter: number;
+  avgEventAfter: number; // ingested bytes per raw event
   // daily estimates
   dailyGB: number;
   dailyEps: number;
-  savedGBday: number;
+  analyticsGBday: number;
+  lakeGBday: number;
+  unassignedGBday: number;
   ingestedGBday: number;
+  droppedGBday: number;
+  savedGBday: number;
   removedFieldsGBday: number;
-  droppedEventsGBday: number;
+  orphanGBday: number;
   samplingGBday: number;
 }
 
@@ -88,41 +110,25 @@ function parseCached(src: DataSource) {
   return res;
 }
 
-export function analyzeSource(src: DataSource): SourceAnalysis {
+export function keeps(e: ParsedEvent, p: Pipeline): boolean {
+  const conds = activeConditions(p);
+  if (!conds.length) return true;
+  const any = conds.some((c) => matches(e, c));
+  return p.conditionMode === 'keep' ? any : !any;
+}
+
+export function analyzeSource(src: DataSource, countLakeAsSavings = false): SourceAnalysis {
   const parsed = parseCached(src);
   const events = parsed.events;
   const stats = fieldStats(events).sort((a, b) => b.totalBytes - a.totalBytes);
   const allFields = stats.map((s) => s.name);
   const numericFields = new Set<string>();
   for (const e of events) for (const f of e.fields) if (f.isNumber) numericFields.add(f.name);
-
-  const dropped = new Set(src.droppedFields.filter((f) => !isSystemField(f)));
-  const conds = src.conditions.filter((c) => c.field && (c.op === 'is_empty' || c.value.trim()));
-  const ratio = Math.min(100, Math.max(1, src.samplingRatio || 100)) / 100;
-
-  let beforeBytes = 0, afterFilterBytes = 0, removedFieldBytes = 0, droppedEventBytes = 0, droppedEventCount = 0;
-  const perEvent: EventResult[] = events.map((e) => {
-    beforeBytes += e.rawBytes;
-    const isDropped = conds.some((c) => matches(e, c));
-    if (isDropped) {
-      droppedEventBytes += e.rawBytes;
-      droppedEventCount++;
-      return { index: e.index, before: e.rawBytes, after: 0, droppedByCondition: true, removedFieldBytes: 0, raw: e.raw };
-    }
-    const removed = Math.min(e.rawBytes, e.fields.filter((f) => dropped.has(f.name)).reduce((a, f) => a + f.bytes, 0));
-    removedFieldBytes += removed;
-    afterFilterBytes += e.rawBytes - removed;
-    return { index: e.index, before: e.rawBytes, after: e.rawBytes - removed, droppedByCondition: false, removedFieldBytes: removed, raw: e.raw };
-  });
-
-  const afterBytes = afterFilterBytes * ratio;
-  const savedBytes = beforeBytes - afterBytes;
-  const reduction = beforeBytes ? savedBytes / beforeBytes : 0;
   const n = events.length;
-  const avgEventBefore = n ? beforeBytes / n : 0;
-  const avgEventAfter = n ? afterBytes / n : 0;
+  const beforeBytes = events.reduce((a, e) => a + e.rawBytes, 0);
 
   let dailyGB = 0, dailyEps = 0;
+  const avgEventBefore = n ? beforeBytes / n : 0;
   if (src.volume.unit === 'gbday') {
     dailyGB = src.volume.value || 0;
     dailyEps = avgEventBefore ? (dailyGB * BYTES_PER_GB) / avgEventBefore / 86400 : 0;
@@ -130,65 +136,92 @@ export function analyzeSource(src: DataSource): SourceAnalysis {
     dailyEps = src.volume.value || 0;
     dailyGB = (dailyEps * 86400 * avgEventBefore) / BYTES_PER_GB;
   }
-  const share = (b: number) => (beforeBytes ? (dailyGB * b) / beforeBytes : 0);
-  const samplingBytes = afterFilterBytes - afterBytes;
+  const toDay = (b: number) => (beforeBytes ? (dailyGB * b) / beforeBytes : 0);
+
+  const keptBy = new Array(n).fill(0);
+  const pipelines: PipelineAnalysis[] = src.pipelines.map((p) => {
+    const dropped = new Set(p.droppedFields.filter((f) => !isSystemField(f)));
+    const ratio = Math.min(100, Math.max(1, p.samplingRatio || 100)) / 100;
+    let afterFilterBytes = 0, removedFieldBytes = 0, filteredEventBytes = 0, keptEvents = 0;
+    const perEvent: EventResult[] = events.map((e, i) => {
+      if (!keeps(e, p)) {
+        filteredEventBytes += e.rawBytes;
+        return { index: e.index, before: e.rawBytes, after: 0, filteredOut: true, removedFieldBytes: 0, raw: e.raw };
+      }
+      keptBy[i]++;
+      keptEvents++;
+      const removed = Math.min(e.rawBytes, e.fields.filter((f) => dropped.has(f.name)).reduce((a, f) => a + f.bytes, 0));
+      removedFieldBytes += removed;
+      afterFilterBytes += e.rawBytes - removed;
+      return { index: e.index, before: e.rawBytes, after: e.rawBytes - removed, filteredOut: false, removedFieldBytes: removed, raw: e.raw };
+    });
+    const afterBytes = afterFilterBytes * ratio;
+    return {
+      pipeline: p, perEvent, keptEvents, afterFilterBytes, afterBytes, removedFieldBytes, filteredEventBytes,
+      share: beforeBytes ? afterBytes / beforeBytes : 0,
+      ingestedGBday: toDay(afterBytes),
+      removedFieldsGBday: toDay(removedFieldBytes * ratio),
+      samplingGBday: toDay(afterFilterBytes - afterBytes),
+    };
+  });
+
+  const sumBy = (pred: (p: Pipeline) => boolean) => pipelines.filter((x) => pred(x.pipeline)).reduce((a, x) => a + x.afterBytes, 0);
+  const analyticsBytes = sumBy((p) => p.destination === 'analytics');
+  const lakeBytes = sumBy((p) => p.destination === 'datalake');
+  const unassignedBytes = sumBy((p) => !p.destination);
+  const ingestedBytes = analyticsBytes + lakeBytes + unassignedBytes;
+  const droppedBytes = Math.max(0, beforeBytes - ingestedBytes);
+  const savedBytes = Math.min(beforeBytes, droppedBytes + (countLakeAsSavings ? lakeBytes : 0));
+  let orphanEvents = 0, orphanBytes = 0, duplicatedEvents = 0;
+  events.forEach((e, i) => {
+    if (keptBy[i] === 0) { orphanEvents++; orphanBytes += e.rawBytes; }
+    if (keptBy[i] > 1) duplicatedEvents++;
+  });
+  const removedFieldBytes = pipelines.reduce((a, x) => a + x.removedFieldBytes, 0);
+  const reduction = beforeBytes ? savedBytes / beforeBytes : 0;
 
   return {
     format: parsed.format,
     parseErrors: parsed.errors,
-    events,
-    stats,
-    allFields,
-    numericFields,
-    perEvent,
+    events, stats, allFields, numericFields, pipelines,
     eventCount: n,
-    beforeBytes,
-    afterFilterBytes,
-    afterBytes,
-    removedFieldBytes,
-    droppedEventBytes,
-    droppedEventCount,
-    savedBytes,
-    reduction,
+    beforeBytes, ingestedBytes, analyticsBytes, lakeBytes, unassignedBytes, droppedBytes, removedFieldBytes,
+    orphanEvents, orphanBytes, duplicatedEvents, savedBytes, reduction,
     avgEventBefore,
-    avgEventAfter,
-    dailyGB,
-    dailyEps,
-    savedGBday: dailyGB * reduction,
-    ingestedGBday: dailyGB * (1 - reduction),
-    removedFieldsGBday: share(removedFieldBytes),
-    droppedEventsGBday: share(droppedEventBytes),
-    samplingGBday: share(samplingBytes),
+    avgEventAfter: n ? ingestedBytes / n : 0,
+    dailyGB, dailyEps,
+    analyticsGBday: toDay(analyticsBytes),
+    lakeGBday: toDay(lakeBytes),
+    unassignedGBday: toDay(unassignedBytes),
+    ingestedGBday: toDay(ingestedBytes),
+    droppedGBday: toDay(droppedBytes),
+    savedGBday: toDay(savedBytes),
+    removedFieldsGBday: pipelines.reduce((a, x) => a + x.removedFieldsGBday, 0),
+    orphanGBday: toDay(orphanBytes),
+    samplingGBday: pipelines.reduce((a, x) => a + x.samplingGBday, 0),
   };
 }
 
 export interface WorkspaceTotals {
   dailyGB: number;
-  savedGBday: number;
+  analyticsGBday: number;
+  lakeGBday: number;
+  unassignedGBday: number;
   ingestedGBday: number;
+  droppedGBday: number;
+  savedGBday: number;
   reduction: number;
-  byDestination: Record<string, { ingested: number; saved: number; raw: number }>;
   removedFieldsGBday: number;
-  droppedEventsGBday: number;
+  orphanGBday: number;
   samplingGBday: number;
 }
 
 export function workspaceTotals(ws: Workspace, analyses: Map<string, SourceAnalysis>): WorkspaceTotals {
-  const t: WorkspaceTotals = { dailyGB: 0, savedGBday: 0, ingestedGBday: 0, reduction: 0, byDestination: {}, removedFieldsGBday: 0, droppedEventsGBday: 0, samplingGBday: 0 };
+  const t: WorkspaceTotals = { dailyGB: 0, analyticsGBday: 0, lakeGBday: 0, unassignedGBday: 0, ingestedGBday: 0, droppedGBday: 0, savedGBday: 0, reduction: 0, removedFieldsGBday: 0, orphanGBday: 0, samplingGBday: 0 };
   for (const s of ws.sources) {
     const a = analyses.get(s.id);
     if (!a) continue;
-    t.dailyGB += a.dailyGB;
-    t.savedGBday += a.savedGBday;
-    t.ingestedGBday += a.ingestedGBday;
-    t.removedFieldsGBday += a.removedFieldsGBday;
-    t.droppedEventsGBday += a.droppedEventsGBday;
-    t.samplingGBday += a.samplingGBday;
-    const d = s.destination || 'unassigned';
-    t.byDestination[d] ??= { ingested: 0, saved: 0, raw: 0 };
-    t.byDestination[d].ingested += a.ingestedGBday;
-    t.byDestination[d].saved += a.savedGBday;
-    t.byDestination[d].raw += a.dailyGB;
+    (Object.keys(t) as (keyof WorkspaceTotals)[]).forEach((k) => { if (k !== 'reduction') t[k] += a[k]; });
   }
   t.reduction = t.dailyGB ? t.savedGBday / t.dailyGB : 0;
   return t;

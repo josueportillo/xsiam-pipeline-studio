@@ -1,4 +1,4 @@
-import { newSource, newWorkspace, uid, type Workspace } from './types';
+import { newPipeline, newSource, newWorkspace, uid, type Workspace } from './types';
 
 // Synthetic sample events for the demo workspace. Not real customer data.
 const cloudtrail = [
@@ -24,25 +24,32 @@ const kvProxy = [
 export function demoWorkspace(): Workspace {
   const ws = newWorkspace('Demo – ACME Corp', 'ACME Corp (demo)');
   ws.costPerGB = 0;
+  const cdn = () => [{ id: uid(), field: 'category', op: 'eq' as const, value: 'Content Delivery' }];
   ws.sources = [
     newSource({
       name: 'AWS CloudTrail', vendor: 'AMAZON', product: 'AWS', sample: cloudtrail,
-      droppedFields: ['tlsDetails', 'additionalEventData', 'eventVersion', 'requestID'],
-      conditions: [{ id: uid(), field: 'eventCategory', op: 'eq', value: 'Data' }],
-      volume: { unit: 'gbday', value: 120 }, destination: 'analytics',
+      volume: { unit: 'gbday', value: 120 },
+      pipelines: [
+        newPipeline({ name: 'Management events', destination: 'analytics', conditions: [{ id: uid(), field: 'eventCategory', op: 'eq', value: 'Data' }], droppedFields: ['tlsDetails', 'eventVersion'] }),
+        newPipeline({ name: 'S3 data events', destination: 'datalake', conditionMode: 'keep', conditions: [{ id: uid(), field: 'eventCategory', op: 'eq', value: 'Data' }], droppedFields: ['tlsDetails', 'additionalEventData', 'eventVersion', 'requestID', 'userAgent'] }),
+      ],
     }),
     newSource({
       name: 'Edge firewall traffic (CEF)', vendor: 'AcmeNet', product: 'EdgeFirewall', sample: cefFw,
-      droppedFields: ['deviceInboundInterface', 'deviceOutboundInterface', 'flexString1Label', 'flexString1', 'cs3Label', 'cs4Label', 'cs5Label', 'cn1Label', 'cs1Label', 'cs2Label'],
-      conditions: [{ id: uid(), field: 'app', op: 'eq', value: 'dns-base' }],
-      volume: { unit: 'eps', value: 15000 }, destination: 'analytics',
+      volume: { unit: 'eps', value: 15000 },
+      pipelines: [newPipeline({
+        name: 'Traffic without DNS', destination: 'analytics',
+        droppedFields: ['deviceInboundInterface', 'deviceOutboundInterface', 'flexString1Label', 'flexString1', 'cs3Label', 'cs4Label', 'cs5Label', 'cn1Label', 'cs1Label', 'cs2Label'],
+        conditions: [{ id: uid(), field: 'app', op: 'eq', value: 'dns-base' }],
+      })],
     }),
     newSource({
       name: 'Web proxy (key=value)', vendor: 'ExampleProxy', product: 'SWG', sample: kvProxy,
-      droppedFields: ['user_agent', 'referer'],
-      samplingRatio: 50,
-      conditions: [{ id: uid(), field: 'category', op: 'eq', value: 'Content Delivery' }],
-      volume: { unit: 'gbday', value: 300 }, destination: 'datalake',
+      volume: { unit: 'gbday', value: 300 },
+      pipelines: [
+        newPipeline({ name: 'Security-relevant web', destination: 'analytics', conditions: cdn() }),
+        newPipeline({ name: 'CDN traffic (sampled)', destination: 'datalake', conditionMode: 'keep', conditions: cdn(), droppedFields: ['user_agent', 'referer'], samplingRatio: 50 }),
+      ],
     }),
   ];
   ws.diagramInitialized = true;

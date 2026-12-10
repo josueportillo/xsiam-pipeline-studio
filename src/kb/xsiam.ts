@@ -6,6 +6,7 @@ export const KB_VERIFIED_AT = '2026-12-10';
 
 export const DOC_LINKS = {
   configurePipelines: 'https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-data-pipelines',
+  dataLakeTier: 'https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-cortex-data-lake-tier',
   optimize: 'https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/optimize-data-management-in-cortex-xsiam',
   switchStage: 'https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/switch',
   fieldsStage: 'https://cortex-docs.paloaltonetworks.com/xql-command-reference-guide/readme/stages/fields',
@@ -63,7 +64,8 @@ export const WARNINGS = {
   detectors: 'Configuring a filter may remove data required by built-in detectors. XSIAM shows a non-blocking warning if a filter impacts fields required by out-of-the-box detectors.',
   sampling: 'If you configure both Rule Details and a Data sampling ratio, Cortex XSIAM processes the filtering logic first, then applies the sampling ratio (1-99%).',
   simulate: 'Always validate the generated rule with Simulate in the Data Pipeline wizard before saving. The docs do not state whether every payload field is exposed as a column at the filter stage.',
-  licensing: 'The Data Pipeline add-on is licensed on GB savings: the volume of data dropped or filtered before ingestion. Overages are not enforced technically; they are handled commercially.',
+  licensing: 'The Data Pipeline add-on is licensed on GB savings from filtering and routing before ingestion; the Ingestion Dashboard reports savings as data dropped/filtered. The docs do not say whether routing to the Data Lake tier alone counts as savings. Overages are handled commercially, not enforced.',
+  split: 'A single Vendor-Product can feed multiple pipelines, splitting a data source into distinct filtered streams for different datasets. The destination tier is read-only in the wizard and follows the parsing rule (Data Lake: tier=lake and a _lake_raw dataset).',
 };
 
 export const PIPELINE_ORDER = ['Source', 'Filter', 'Parse', 'Model', 'Destination'];

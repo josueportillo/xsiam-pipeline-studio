@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { DataSource, Workspace } from './types';
-import { newWorkspace } from './types';
+import { newWorkspace, migrateWorkspace } from './types';
 import { demoWorkspace } from './demo';
 
 const KEY = 'xsiam-pipeline-studio.v1';
@@ -15,7 +15,7 @@ function load(): State {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as State;
-      if (Array.isArray(s.workspaces)) return s;
+      if (Array.isArray(s.workspaces)) return { ...s, workspaces: s.workspaces.map(migrateWorkspace) };
     }
   } catch { /* ignore */ }
   const demo = demoWorkspace();
@@ -41,7 +41,8 @@ export function useStore() {
     return w.id;
   }, []);
 
-  const importWorkspace = useCallback((w: Workspace) => {
+  const importWorkspace = useCallback((raw: Workspace) => {
+    const w = migrateWorkspace(raw);
     setState((s) => {
       const exists = s.workspaces.some((x) => x.id === w.id);
       const ws = exists ? s.workspaces.map((x) => (x.id === w.id ? w : x)) : [...s.workspaces, w];
