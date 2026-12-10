@@ -146,9 +146,11 @@ function categorize(e) {
   return CATEGORY_RULES.find((r) => r.match.test(key)) ?? null;
 }
 
+// Locale-independent ordering, so local and CI builds produce identical files.
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const TIER = { required: 'req', recommended: 'rec', unmodeled: 'un' };
 const sources = [];
-for (const e of [...byDataset.values()].sort((a, b) => a.packName.localeCompare(b.packName) || a.dataset.localeCompare(b.dataset))) {
+for (const e of [...byDataset.values()].sort((a, b) => cmp(a.packName.toLowerCase(), b.packName.toLowerCase()) || cmp(a.dataset, b.dataset))) {
   const cat = categorize(e);
   const stories = cat?.stories ?? [];
   const mandatory = new Set([...stories.flatMap((s) => STORY_FIELDS[s]), ...STITCH_FIELDS]);
@@ -177,7 +179,7 @@ for (const e of [...byDataset.values()].sort((a, b) => a.packName.localeCompare(
     alertSources: cat?.alertSources ?? [],
     stories,
     rawOnly: nonSystem.length === 0, // modeled straight from _raw_log: field drops can't be applied
-    fields: Object.fromEntries(Object.entries(fields).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, { t: TIER[v.tier], x: [...new Set(v.xdm)].sort() }])),
+    fields: Object.fromEntries(Object.entries(fields).sort(([a], [b]) => cmp(a.toLowerCase(), b.toLowerCase()) || cmp(a, b)).map(([k, v]) => [k, { t: TIER[v.tier], x: [...new Set(v.xdm)].sort() }])),
   });
 }
 

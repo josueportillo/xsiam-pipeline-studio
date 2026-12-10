@@ -10,6 +10,7 @@
 // - kb/alert-reference.json: mirrored weekly from the Analytics alerts reference (alerts by data source).
 // - NATIVE_SOURCES below: Palo Alto Networks sources whose data models are built in (not published), curated by hand.
 import { DOC_LINKS } from './xsiam';
+import alertReference from '../../kb/alert-reference.json';
 
 export type Tier = 'req' | 'rec' | 'un';
 
@@ -45,8 +46,7 @@ export const ALERT_SOURCE_NAMES = [
 export const alertSourceUrl = (name: string) =>
   `${ALERT_REFERENCE_URL}/${name.toLowerCase().replace(/[()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
-const alertRefFiles = (typeof import.meta.glob !== 'function' ? {} : import.meta.glob('../../kb/alert-reference.json', { eager: true, import: 'default' })) as Record<string, { sources: Record<string, AlertRef> }>;
-export const ALERT_REF: Record<string, AlertRef> = Object.values(alertRefFiles)[0]?.sources ?? {};
+export const ALERT_REF: Record<string, AlertRef> = (alertReference as { sources: Record<string, AlertRef> }).sources;
 
 export function alertsFor(src: CatalogSource | null): { source: string; url: string; count: number | null }[] {
   return (src?.alertSources ?? []).map((s) => ({ source: s, url: ALERT_REF[s]?.url ?? alertSourceUrl(s), count: ALERT_REF[s]?.alerts.length ?? null }));
