@@ -39,6 +39,7 @@ export interface DataSource {
   volume: { unit: VolumeUnit; value: number };
   notes: string;
   pipelines: Pipeline[];
+  catalogId?: string; // known source from the field catalog (src/kb/catalog.ts); unset = custom source
 }
 
 export interface Workspace {

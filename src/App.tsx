@@ -1,7 +1,8 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useStore, downloadJson } from './lib/store';
 import { analyzeSource, fmtGB, fmtPct, type SourceAnalysis } from './lib/calc';
-import { newSource, type Workspace } from './lib/types';
+import { newSource, type DataSource, type Workspace } from './lib/types';
+import { AddSourceDialog } from './components/AddSourceDialog';
 import { SourceEditor } from './components/SourceEditor';
 import { Dashboard } from './components/Dashboard';
 const PipelineDiagram = lazy(() => import('./components/PipelineDiagram').then((m) => ({ default: m.PipelineDiagram })));
@@ -43,9 +44,12 @@ export default function App() {
     });
   };
 
-  const addSource = () => {
+  const [picker, setPicker] = useState(false);
+  const addSource = () => setPicker(true);
+  const createSource = (partial: Partial<DataSource>) => {
+    setPicker(false);
     if (!ws) return;
-    const s = newSource();
+    const s = newSource(partial);
     store.upsertSource(ws.id, s);
     setActiveSourceId(s.id);
     setTab('sources');
@@ -145,6 +149,10 @@ export default function App() {
           </>
         )}
       </main>
+      {picker && (
+        <AddSourceDialog onClose={() => setPicker(false)} onCustom={() => createSource({})}
+          onKnown={(c) => createSource({ name: c.name, vendor: c.vendor, product: c.product, catalogId: c.id, notes: c.note ?? '' })} />
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 // Refreshes the knowledge base in /kb from the Cortex Documentation Portal MCP server.
 // - Fetches every page listed in kb/manifest.json with the MCP `getPage` tool.
 // - Runs the watch searches with `searchDocumentation` and reports pages that are not tracked yet.
+// - Mirrors the Analytics alerts reference (alerts per data source) into kb/alert-reference.json.
 // - Writes kb/pages/*.md, updates hashes in kb/manifest.json and writes kb/CHANGES.md.
 // Usage: node scripts/refresh-kb.mjs   (no dependencies, Node 20+)
 
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = join(ROOT, 'kb', 'manifest.json');
 const PAGES_DIR = join(ROOT, 'kb', 'pages');
+const ALERTS_INDEX = 'https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-data-source';
 const ENDPOINT = process.env.CORTEX_DOCS_MCP_URL || 'https://cortex-docs.paloaltonetworks.com/~gitbook/mcp';
 
 let sessionId = null;
@@ -89,6 +91,33 @@ async function main() {
     } catch (e) {
       failed.push(`search "${q}": ${e.message}`);
     }
+  }
+
+  // Analytics alerts reference: which alerts each data source enables (kb/alert-reference.json).
+  try {
+    const index = await callTool('getPage', { url: ALERTS_INDEX });
+    const sources = {};
+    for (const m of index.matchAll(/\[([^\]]+)\]\((https:\/\/cortex-docs\.paloaltonetworks\.com\/analytics-alerts\/alerts-by-data-source\/[^)\s]+)\)/g)) {
+      const [, name, url] = m;
+      try {
+        const page = await callTool('getPage', { url });
+        const alerts = [...page.matchAll(/\[([^\]]+)\]\((https:\/\/cortex-docs\.paloaltonetworks\.com\/analytics-alerts\/alerts-by-name\/[^)\s]+)\)/g)].map((a) => ({ name: a[1], url: a[2] }));
+        sources[name] = { url, alerts };
+      } catch (e) {
+        failed.push(`alerts for ${name}: ${e.message}`);
+      }
+    }
+    if (Object.keys(sources).length) {
+      const file = join(ROOT, 'kb', 'alert-reference.json');
+      let prev = null;
+      try { prev = JSON.parse(await readFile(file, 'utf8')); } catch { /* first run */ }
+      if (!prev || JSON.stringify(prev.sources) !== JSON.stringify(sources)) {
+        changed.push(`${ALERTS_INDEX} (alert reference: ${Object.keys(sources).length} data sources)`);
+        await writeFile(file, JSON.stringify({ source: ALERTS_INDEX, updatedAt: new Date().toISOString(), sources }, null, 2) + '\n');
+      }
+    }
+  } catch (e) {
+    failed.push(`alert reference: ${e.message}`);
   }
 
   manifest.lastSync = new Date().toISOString();

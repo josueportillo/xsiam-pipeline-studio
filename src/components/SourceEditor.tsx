@@ -5,6 +5,8 @@ import { analyzeSource, matches, fmtBytes, fmtGB, fmtNum, fmtPct, type SourceAna
 import { generateXql, parsingRuleHeader, datasetFor } from '../lib/xql';
 import { DESTINATIONS, DOC_LINKS, WARNINGS, isSystemField } from '../kb/xsiam';
 import type { LogFormat } from '../lib/parse';
+import { useCatalog } from './AddSourceDialog';
+import { alertsFor, recommendField, suggestMatches, TAG_INFO, CATALOG_DOCS, type CatalogSource, type FieldRec } from '../kb/catalog';
 
 const OPS: { id: ConditionOp; label: string; hint: string }[] = [
   { id: 'eq', label: '=', hint: 'equals (supports * wildcard)' },
@@ -43,6 +45,8 @@ export function SourceEditor({ source, countLakeAsSavings, onChange, onDelete }:
   const set = (patch: Partial<DataSource>) => onChange({ ...source, ...patch });
   const active = source.pipelines.find((p) => p.id === activeId) ?? source.pipelines[0];
   const activeA = a.pipelines.find((x) => x.pipeline.id === active?.id);
+  const cat = useCatalog();
+  const catSrc = cat?.sources.find((c) => c.id === source.catalogId) ?? null;
 
   const setPipeline = (p: Pipeline) => set({ pipelines: source.pipelines.map((x) => (x.id === p.id ? p : x)) });
   const addPipeline = (p: Pipeline) => { set({ pipelines: [...source.pipelines, p] }); setActiveId(p.id); };
@@ -91,6 +95,8 @@ export function SourceEditor({ source, countLakeAsSavings, onChange, onDelete }:
           </label>
           <label style={{ gridColumn: 'span 3' }}>Notes<input value={source.notes} onChange={(e) => set({ notes: e.target.value })} /></label>
         </div>
+        <CatalogLink source={source} catSrc={catSrc} all={cat?.sources ?? []} fields={a.allFields}
+          onLink={(c) => set({ catalogId: c?.id, ...(c && !source.vendor && !source.product ? { vendor: c.vendor, product: c.product } : {}) })} />
       </section>
 
       <section className="card">
@@ -131,7 +137,7 @@ export function SourceEditor({ source, countLakeAsSavings, onChange, onDelete }:
       </section>
 
       {active && activeA && (
-        <PipelineEditor key={active.id} source={source} a={a} pa={activeA} p={active} onChange={setPipeline}
+        <PipelineEditor key={active.id} source={source} a={a} pa={activeA} p={active} catSrc={catSrc} catalogLoaded={!!cat} onChange={setPipeline}
           onDelete={source.pipelines.length > 1 ? () => removePipeline(active.id) : undefined} />
       )}
     </div>
@@ -172,7 +178,47 @@ function SplitSummary({ a, countLake }: { a: SourceAnalysis; countLake: boolean 
   );
 }
 
-function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: DataSource; a: SourceAnalysis; pa: PipelineAnalysis; p: Pipeline; onChange: (p: Pipeline) => void; onDelete?: () => void }) {
+function CatalogLink({ source, catSrc, all, fields, onLink }: { source: DataSource; catSrc: CatalogSource | null; all: CatalogSource[]; fields: string[]; onLink: (c: CatalogSource | null) => void }) {
+  const suggestions = useMemo(() => (catSrc ? [] : suggestMatches(all, fields)), [catSrc, all, fields]);
+  if (!all.length) return null;
+  if (catSrc) {
+    const alerts = alertsFor(catSrc);
+    return (
+      <div className="catlink">
+        <div>
+          <span className="muted small">Known source:</span> <b>{catSrc.name}</b> <span className="mono small muted">{catSrc.dataset}</span>
+          {catSrc.stories.map((st) => <a key={st} className="tag" href={st === 'network' ? CATALOG_DOCS.network : CATALOG_DOCS.auth} target="_blank" rel="noreferrer">{st} story</a>)}
+          <button className="btn ghost small" onClick={() => onLink(null)}>Unlink</button>
+        </div>
+        {alerts.length > 0 && (
+          <div className="small">Analytics alert sources: {alerts.map((x, i) => (
+            <span key={x.source}>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noreferrer">{x.source}</a>{x.count != null && ` (${x.count} alerts)`}</span>
+          ))}</div>
+        )}
+        {catSrc.rawOnly && <p className="warn small">⚠ This source is modeled straight from <span className="mono">_raw_log</span>: dropping parsed fields saves nothing and doesn't affect analytics. Save volume with event filters or sampling instead.</p>}
+        {catSrc.note && <p className="muted small">{catSrc.note}</p>}
+      </div>
+    );
+  }
+  return (
+    <div className="catlink">
+      <span className="muted small">Custom source. Possible matches from the sample, link one to get field recommendations:</span>
+      {suggestions.map((m) => (
+        <button key={m.source.id} className="chip" title={`${m.hit} of the sample fields are columns of ${m.source.dataset}`} onClick={() => onLink(m.source)}>
+          {m.source.name} · {m.source.dataset} ({m.hit} fields match)
+        </button>
+      ))}
+      <select className="inline-select" value="" onChange={(e) => { const c = all.find((x) => x.id === e.target.value); if (c) onLink(c); }}>
+        <option value="">Choose from catalog…</option>
+        {all.filter((c) => Object.keys(c.fields).length || c.rawOnly).map((c) => <option key={c.id} value={c.id}>{c.name} – {c.dataset}</option>)}
+      </select>
+      {!suggestions.length && fields.length > 0 && <span className="muted small">No close match from the sample; tags use name heuristics.</span>}
+      {source.sample === '' && <span className="muted small">Paste a sample to get suggestions.</span>}
+    </div>
+  );
+}
+
+function PipelineEditor({ source, a, pa, p, catSrc, catalogLoaded, onChange, onDelete }: { source: DataSource; a: SourceAnalysis; pa: PipelineAnalysis; p: Pipeline; catSrc: CatalogSource | null; catalogLoaded: boolean; onChange: (p: Pipeline) => void; onDelete?: () => void }) {
   const xql = useMemo(() => generateXql(source, p, a.allFields, a.numericFields), [source, p, a]);
   const header = parsingRuleHeader(source, p);
   const [search, setSearch] = useState('');
@@ -186,6 +232,15 @@ function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: Data
     set({ droppedFields: dropped.has(f) ? p.droppedFields.filter((x) => x !== f) : [...p.droppedFields, f] });
   };
   const setAll = (keep: boolean) => set({ droppedFields: keep ? [] : a.allFields.filter((f) => !isSystemField(f)) });
+  const recs = useMemo(() => new Map<string, FieldRec>(a.allFields.map((f) => [f, recommendField(catSrc, f)])), [a.allFields, catSrc]);
+  const applyRecommended = () => set({ droppedFields: a.allFields.filter((f) => !isSystemField(f) && !TAG_INFO[recs.get(f)!.tag].keep) });
+  const applyMinimal = () => set({ droppedFields: a.allFields.filter((f) => !isSystemField(f) && !['req', 'h-req', 'extra'].includes(recs.get(f)!.tag)) });
+  const droppedReq = p.droppedFields.filter((f) => ['req', 'h-req'].includes(recs.get(f)?.tag ?? ''));
+  const droppedRec = p.droppedFields.filter((f) => ['rec', 'extra'].includes(recs.get(f)?.tag ?? ''));
+  const recSavings = a.stats.filter((s) => !isSystemField(s.name) && !TAG_INFO[recs.get(s.name)?.tag ?? 'h-rec'].keep).reduce((t, s) => t + s.shareOfVolume, 0);
+  const isAnalytics = p.destination !== 'datalake';
+  const alerts = alertsFor(catSrc);
+  const alertCount = alerts.reduce((t, x) => t + (x.count ?? 0), 0);
   const addCondition = (c?: Partial<DropCondition>) =>
     set({ conditions: [...p.conditions, { id: uid(), field: c?.field ?? a.allFields[0] ?? '', op: c?.op ?? 'eq', value: c?.value ?? '' }] });
   const updateCondition = (id: string, patch: Partial<DropCondition>) =>
@@ -266,6 +321,8 @@ function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: Data
             <h3>Field selection <span className="muted small">click a row to keep or filter the field in this pipeline</span></h3>
             <div className="row">
               <input className="search" placeholder="Search fields" value={search} onChange={(e) => setSearch(e.target.value)} />
+              {catalogLoaded && <button className="btn" title="Keep every field the data model reads; drop fields it doesn't use" onClick={applyRecommended}>Apply recommended</button>}
+              {catalogLoaded && !isAnalytics && <button className="btn ghost" title="Keep only stitching and story fields (🔒). For Data Lake pipelines" onClick={applyMinimal}>Minimal 🔒 only</button>}
               <button className="btn ghost" onClick={() => setAll(true)}>Keep all</button>
               <button className="btn ghost" onClick={() => setAll(false)}>Filter all</button>
               <select className="btn ghost" value={p.fieldsMode} onChange={(e) => set({ fieldsMode: e.target.value as 'exclude' | 'include' })} title="How the fields stage is written">
@@ -276,7 +333,7 @@ function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: Data
           </div>
           <div className="field-table">
             <div className="ft-row ft-head">
-              <span>Keep</span><span>Field</span><span>Present</span><span>Avg size</span><span>Share of volume</span><span>Sample values</span>
+              <span>Keep</span><span>Field</span><span>Analytics</span><span>Present</span><span>Avg size</span><span>Share of volume</span><span>Sample values</span>
             </div>
             {stats.map((s) => {
               const isDropped = dropped.has(s.name);
@@ -285,6 +342,7 @@ function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: Data
                 <div key={s.name} className={`ft-row ${isDropped ? 'dropped' : ''}`} onClick={() => toggleField(s.name)}>
                   <span><input type="checkbox" checked={!isDropped} disabled={sys} readOnly /></span>
                   <span className="mono">{s.name}{sys && <em className="tag">system</em>}</span>
+                  <FieldTagCell rec={sys ? null : recs.get(s.name) ?? null} />
                   <span>{Math.round((s.presence / a.eventCount) * 100)}%</span>
                   <span>{fmtBytes(s.avgBytes)}</span>
                   <span className="bar-cell"><span className="bar" style={{ width: `${(s.shareOfVolume / maxShare) * 100}%` }} /><b>{fmtPct(s.shareOfVolume)}</b></span>
@@ -297,6 +355,7 @@ function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: Data
               );
             })}
           </div>
+          <RecommendationNotes catSrc={catSrc} isAnalytics={isAnalytics} droppedReq={droppedReq} droppedRec={droppedRec} recs={recs} alertCount={alertCount} alerts={alerts} recSavings={recSavings} />
           <p className="muted small">Tip: click a sample value to add an event condition on that value.</p>
         </section>
       )}
@@ -350,6 +409,42 @@ function PipelineEditor({ source, a, pa, p, onChange, onDelete }: { source: Data
         </p>
       </section>
     </>
+  );
+}
+
+function FieldTagCell({ rec }: { rec: FieldRec | null }) {
+  if (!rec) return <span />;
+  const t = TAG_INFO[rec.tag];
+  const title = `${t.label}${rec.tag.startsWith('h-') ? ' (heuristic)' : ''}: ${rec.reason}${rec.xdm.length ? `\nXDM: ${rec.xdm.join(', ')}` : ''}`;
+  return <span><em className={`ftag ${t.cls}`} title={title}>{t.icon} {t.label}</em></span>;
+}
+
+function RecommendationNotes({ catSrc, isAnalytics, droppedReq, droppedRec, recs, alerts, alertCount, recSavings }: {
+  catSrc: CatalogSource | null; isAnalytics: boolean; droppedReq: string[]; droppedRec: string[]; recs: Map<string, FieldRec>;
+  alerts: ReturnType<typeof alertsFor>; alertCount: number; recSavings: number;
+}) {
+  const xdmOf = (fs: string[]) => [...new Set(fs.flatMap((f) => recs.get(f)?.xdm ?? []))];
+  return (
+    <div className="recs">
+      <p className="small">
+        <b>Recommendation:</b> {recSavings > 0 ? <>dropping the ✂️ fields removes about <b>{fmtPct(recSavings)}</b> of the raw volume without touching the data model.</> : 'every field in the sample is used by the data model or unknown, so savings must come from event filters or sampling.'}
+        {' '}{catSrc ? <>Tags come from the official modeling rules of <span className="mono">{catSrc.dataset || catSrc.name}</span>.</> : 'No known source linked: tags are name-based guesses.'}
+        {' '}<a href={CATALOG_DOCS.network} target="_blank" rel="noreferrer">Network story fields</a> · <a href={CATALOG_DOCS.auth} target="_blank" rel="noreferrer">Authentication story fields</a> · <a href={CATALOG_DOCS.alerts} target="_blank" rel="noreferrer">Alerts by data source</a>
+      </p>
+      {droppedReq.length > 0 && (
+        <p className={isAnalytics ? 'warn small strong' : 'warn small'}>
+          {isAnalytics ? '⛔' : '⚠'} {droppedReq.length} required field{droppedReq.length > 1 ? 's are' : ' is'} filtered: <span className="mono">{droppedReq.join(', ')}</span>.
+          {' '}{isAnalytics
+            ? <>Events lose {xdmOf(droppedReq).length ? <span className="mono">{xdmOf(droppedReq).join(', ')}</span> : 'their stitching fields'}.
+                {' '}{catSrc?.stories.length ? `${catSrc.stories.join(' and ')} stories drop events with a missing mandatory field, so analytics and stitching break` : 'XSIAM uses these to stitch events to users, hosts and connections, so analytics loses context'}
+                {alerts.length > 0 ? <> for the analytics alerts of {alerts.map((x) => x.source).join(', ')}{alertCount > 0 ? ` (up to ${alertCount} alerts)` : ''}</> : ''}.</>
+            : <>This pipeline goes to Data Lake, which isn't used by analytics, but these fields are still needed to stitch the events in investigations and queries.</>}
+        </p>
+      )}
+      {droppedRec.length > 0 && (
+        <p className="muted small">ⓘ {droppedRec.length} modeled field{droppedRec.length > 1 ? 's' : ''} filtered ({droppedRec.slice(0, 8).join(', ')}{droppedRec.length > 8 ? '…' : ''}): the matching XDM fields will be empty in queries, dashboards and some detectors.</p>
+      )}
+    </div>
   );
 }
 

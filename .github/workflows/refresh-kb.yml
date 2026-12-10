@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['kb/manifest.json', 'scripts/refresh-kb.mjs', '.github/workflows/refresh-kb.yml']
+    paths: ['kb/manifest.json', 'scripts/refresh-kb.mjs', 'scripts/build-field-catalog.mjs', 'scripts/catalog-categories.mjs', '.github/workflows/refresh-kb.yml']
 
 permissions:
   contents: write
@@ -22,13 +22,16 @@ jobs:
           node-version: 22
       - id: kb
         run: node scripts/refresh-kb.mjs
+      - id: catalog
+        name: Rebuild field catalog from Marketplace modeling rules
+        run: node scripts/build-field-catalog.mjs
       - name: Commit changes
         run: |
-          if [ -n "$(git status --porcelain kb)" ]; then
+          if [ -n "$(git status --porcelain kb src/kb/field-catalog.json)" ]; then
             git config user.name "kb-refresh-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add kb
-            git commit -m "docs(kb): refresh Cortex docs mirror"
+            git add kb src/kb/field-catalog.json
+            git commit -m "docs(kb): refresh Cortex docs mirror and field catalog"
             git push
           fi
       - name: Open review issue when pages changed

@@ -27,7 +27,7 @@ export function demoWorkspace(): Workspace {
   const cdn = () => [{ id: uid(), field: 'category', op: 'eq' as const, value: 'Content Delivery' }];
   ws.sources = [
     newSource({
-      name: 'AWS CloudTrail', vendor: 'AMAZON', product: 'AWS', sample: cloudtrail,
+      name: 'AWS CloudTrail', vendor: 'AMAZON', product: 'AWS', sample: cloudtrail, catalogId: 'amazon_aws_raw',
       volume: { unit: 'gbday', value: 120 },
       pipelines: [
         newPipeline({ name: 'Management events', destination: 'analytics', conditions: [{ id: uid(), field: 'eventCategory', op: 'eq', value: 'Data' }], droppedFields: ['tlsDetails', 'eventVersion'] }),
