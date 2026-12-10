@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 9 * * 1' # Mondays 09:00 UTC
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['kb/manifest.json', 'scripts/refresh-kb.mjs', '.github/workflows/refresh-kb.yml']
 
 permissions:
   contents: write
