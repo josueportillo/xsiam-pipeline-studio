@@ -1,6 +1,6 @@
 {
   "source": "Cortex Documentation Portal MCP (https://cortex-docs.paloaltonetworks.com/~gitbook/mcp)",
-  "lastSync": "2026-12-10T02:31:48.337Z",
+  "lastSync": "2026-12-10T02:55:28.447Z",
   "pages": [
     {
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-data-pipelines",
@@ -45,7 +45,10 @@
       "changedAt": "2026-12-10T02:31:44.760Z"
     },
     {
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-cortex-data-lake-tier"
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-cortex-data-lake-tier",
+      "file": "data-management__configure-cortex-data-lake-tier.md",
+      "sha256": "f3b4c2f846d4ee5a5fb3f186cfa49eb58d02f02c5df991ced18d11b9b4137d2f",
+      "changedAt": "2026-12-10T02:55:25.576Z"
     }
   ],
   "watchSearches": [
