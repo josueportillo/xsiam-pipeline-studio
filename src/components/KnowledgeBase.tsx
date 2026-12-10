@@ -20,11 +20,11 @@ export function KnowledgeBase() {
           {Object.values(WARNINGS).map((w, i) => <li key={i}>{w}</li>)}
           <li><b>Supported functions:</b> <span className="mono small">{SUPPORTED_FUNCTIONS.join(', ')}</span></li>
         </ul>
-        <p className="small">{Object.entries(DOC_LINKS).map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer" style={{ marginRight: 12 }}>{k}</a>)}</p>
+        <p className="small kb-links">{Object.entries(DOC_LINKS).map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer">{k}</a>)}</p>
       </section>
       <section className="card">
         <h3>Mirrored documentation pages</h3>
-        <p className="muted small">Refreshed weekly from the Cortex Documentation Portal MCP by a GitHub Action. Changes arrive as a pull request for review.</p>
+        <p className="muted small">Refreshed weekly from the Cortex Documentation Portal MCP by a GitHub Action. Changed pages are committed and a review issue is opened in the repository.</p>
         {names.map((n) => (
           <div key={n} className="kb-page">
             <a onClick={() => setOpen(open === n ? null : n)}>{n.split('/').pop()}</a>

@@ -47,7 +47,7 @@ export function Dashboard({ ws, analyses, onUpdateSource, onUpdateWorkspace, onO
             </label>
           </div>
         </div>
-        <table className="tbl">
+        <div className="tbl-wrap"><table className="tbl">
           <thead>
             <tr>
               <th>Data source</th><th>Pipelines</th><th>Raw volume</th><th>Avg event</th><th>Analytics</th><th>Data Lake</th><th>Dropped</th><th>Savings</th><th style={{ width: '18%' }}>Split</th>
@@ -95,7 +95,7 @@ export function Dashboard({ ws, analyses, onUpdateSource, onUpdateWorkspace, onO
           <tfoot>
             <tr><td>Total</td><td /><td>{fmtGB(t.dailyGB)}</td><td /><td>{fmtGB(t.analyticsGBday)}</td><td>{fmtGB(t.lakeGBday)}</td><td>{fmtGB(t.droppedGBday)}</td><td className="accent"><b>{fmtGB(t.savedGBday)}</b> ({fmtPct(t.reduction)})</td><td /></tr>
           </tfoot>
-        </table>
+        </table></div>
         {ws.sources.length === 0 && <p className="muted">No data sources yet. Add one in the Data sources tab.</p>}
         <div className="legend small"><span className="lg st-an" /> Analytics <span className="lg st-lake" /> Data Lake <span className="lg st-drop" /> Dropped</div>
       </section>

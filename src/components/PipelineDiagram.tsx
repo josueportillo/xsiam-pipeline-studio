@@ -250,10 +250,26 @@ function Scene({ ws, analyses, onOpenSource }: { ws: Workspace; analyses: Map<st
     });
 
     // Fit camera
+    // Fit camera: far enough to show the full height and the full width (sources to destinations), so narrow screens see everything.
     const height = span + 12;
-    camera.position.set(0, -2, Math.max(28, height * 1.25));
-    controls.target.set(0, -2, 0);
-    controls.update();
+    const fit = () => {
+      const halfTan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const forWidth = 17.5 / (halfTan * camera.aspect);
+      camera.position.set(0, -2, Math.max(28, height * 1.25, forWidth));
+      controls.target.set(0, -2, 0);
+      controls.update();
+    };
+    fit();
+
+    // Labels are HTML with a fixed pixel size: scale them with the projected size of a world unit,
+    // so they don't overlap when the scene is small (phones) or zoomed out.
+    const scaleLabels = () => {
+      const dist = camera.position.distanceTo(controls.target);
+      const ppu = el.clientHeight / (2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+      el.style.setProperty('--s', String(Math.min(1.2, Math.max(0.5, ppu / 30))));
+    };
+    scaleLabels();
+    controls.addEventListener('change', scaleLabels);
 
     const ray = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
@@ -301,8 +317,11 @@ function Scene({ ws, analyses, onOpenSource }: { ws: Workspace; analyses: Map<st
 
     const ro = new ResizeObserver(() => {
       const W = el.clientWidth, H = el.clientHeight;
+      const changed = Math.abs(camera.aspect - W / H) > 0.01;
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
+      if (changed) fit();
+      scaleLabels();
       renderer.setSize(W, H);
       lr.setSize(W, H);
     });
