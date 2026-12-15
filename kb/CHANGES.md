@@ -1,4 +1,4 @@
-# Knowledge base refresh 2026-12-10
+# Knowledge base refresh 2026-12-15
 
 Changed pages (0):
 
