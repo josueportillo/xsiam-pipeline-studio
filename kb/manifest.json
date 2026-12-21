@@ -1,6 +1,6 @@
 {
   "source": "Cortex Documentation Portal MCP (https://cortex-docs.paloaltonetworks.com/~gitbook/mcp)",
-  "lastSync": "2026-12-15T06:00:27.456Z",
+  "lastSync": "2026-12-21T18:34:07.648Z",
   "pages": [
     {
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/configure-data-pipelines",
@@ -35,8 +35,8 @@
     {
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/cortex-agentix-xql/get-started-with-xql/supported-operators",
       "file": "get-started-with-xql__supported-operators.md",
-      "sha256": "ed73a5a00ad566cafe10b4ed28e6e5611d00ba6476154aeae3bf8a1c67d82b91",
-      "changedAt": "2026-12-10T02:31:44.097Z"
+      "sha256": "2876079d61b3d8a2c67bd77222a2ff5cdfaeed517f4fcce399b60c794912f53d",
+      "changedAt": "2026-12-21T18:33:37.683Z"
     },
     {
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/administration-and-troubleshooting/overview-of-data-ingestion-metrics",
@@ -58,12 +58,14 @@
     "Data Pipeline license GB savings"
   ],
   "discovered": [
-    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam-developer-guide/cortex-xsiam-development-guide/integrations-and-scripts/create-a-sample-integration",
     "https://cortex-docs.paloaltonetworks.com/cortex-xsiam-developer-guide/cortex-xsiam-development-guide/integrations-and-scripts/create-a-sample-integration/define-sample-integration-settings",
     "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/cloud-security/cortex-cloud-data-classification",
-    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/cloud-security/cortex-cloud-data-classification/how-to-disable-and-enable-data-patterns-in-data-classification",
     "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/vendor-specific-data-sources-and-connectors/cribl/ingest-data-from-cribl",
-    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/asset-management/asset-classes/code-and-ci-cd-assets/ci-cd-pipeline-assets",
-    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses"
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/manage-event-forwarding",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/parsing-rules/parsing-rules-raw-dataset",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/data-storage-lifecycle",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/manage-your-cortex-xsiam-licenses",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/protect-your-endpoints/endpoint-dlp-1/best-practices"
   ]
 }

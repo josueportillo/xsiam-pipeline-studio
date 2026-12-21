@@ -1,6 +1,6 @@
 {
   "source": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-data-source",
-  "updatedAt": "2026-12-10T03:35:16.537Z",
+  "updatedAt": "2026-12-21T18:34:07.646Z",
   "sources": {
     "AWS Audit Log": {
       "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-data-source/aws-audit-log",
@@ -648,6 +648,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -686,6 +690,10 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -769,6 +777,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -815,6 +827,10 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -979,16 +995,8 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/massive-upload-to-saas-service"
         },
         {
-          "name": "Potential Phishing has been detected",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
-        },
-        {
           "name": "Suspicious SaaS API call from a Tor exit node",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-saas-api-call-from-a-tor-exit-node"
-        },
-        {
-          "name": "Suspicious theme and sentiment in email",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         }
       ]
     },
@@ -1016,16 +1024,8 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/massive-upload-to-saas-service"
         },
         {
-          "name": "Potential Phishing has been detected",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
-        },
-        {
           "name": "Suspicious SaaS API call from a Tor exit node",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-saas-api-call-from-a-tor-exit-node"
-        },
-        {
-          "name": "Suspicious theme and sentiment in email",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         }
       ]
     },
@@ -1089,6 +1089,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -1127,6 +1131,10 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -1646,6 +1654,14 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-denial-of-wallet-abusing-ai-services"
         },
         {
+          "name": "Rapid creation of multiple cloud identities",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rapid-creation-of-multiple-cloud-identities"
+        },
+        {
+          "name": "Rapid creation of multiple credentials or access keys for cloud identities",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rapid-creation-of-multiple-credentials-or-access-keys-for-cloud-identities"
+        },
+        {
           "name": "Remote usage of an App engine Service Account token",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/remote-usage-of-an-app-engine-service-account-token"
         },
@@ -1951,10 +1967,6 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
-          "name": "Potential Phishing has been detected",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
-        },
-        {
           "name": "SaaS suspicious external domain user activity",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/saas-suspicious-external-domain-user-activity"
         },
@@ -1997,10 +2009,6 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
-        },
-        {
-          "name": "Suspicious theme and sentiment in email",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User accessed SaaS resource via anonymous link",
@@ -2101,6 +2109,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -2131,6 +2143,10 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -2302,6 +2318,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-api-call-from-a-tor-exit-node"
         },
         {
+          "name": "Unusual cross projects activity",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/unusual-cross-projects-activity"
+        },
+        {
           "name": "Unusual exec into a Kubernetes Pod",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/unusual-exec-into-a-kubernetes-pod"
         },
@@ -2315,8 +2335,16 @@
       "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-data-source/microsoft-365-emails",
       "alerts": [
         {
+          "name": "Disabled user sent an email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/disabled-user-sent-an-email"
+        },
+        {
           "name": "Display text URL differs from actual URL",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/display-text-url-differs-from-actual-url"
+        },
+        {
+          "name": "DKIM Results Lacking Sender Correlation",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/dkim-results-lacking-sender-correlation"
         },
         {
           "name": "Email attachment with a potentially malicious file extension",
@@ -2403,6 +2431,18 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/first-time-attachment-exchange"
         },
         {
+          "name": "From / Reply-To domain mismatch redirecting replies to a disposable email domain",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/from-reply-to-domain-mismatch-redirecting-replies-to-a-disposable-email-domain"
+        },
+        {
+          "name": "From / Reply-To domain mismatch redirecting replies to a public email domain",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/from-reply-to-domain-mismatch-redirecting-replies-to-a-public-email-domain"
+        },
+        {
+          "name": "Hidden HTML elements detected in the email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/hidden-html-elements-detected-in-the-email"
+        },
+        {
           "name": "High-volume resent emails from various sources",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/high-volume-resent-emails-from-various-sources"
         },
@@ -2451,6 +2491,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/punycode-characters-detected-in-url-s"
         },
         {
+          "name": "QR code detected in the email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/qr-code-detected-in-the-email"
+        },
+        {
           "name": "Quarantined email released to recipients",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/quarantined-email-released-to-recipients"
         },
@@ -2483,12 +2527,16 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-brand-affiliation-detected"
         },
         {
-          "name": "Suspicious DKIM Result",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-dkim-result"
+          "name": "Suspicious DKIM outcome",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-dkim-outcome"
         },
         {
           "name": "Suspicious DMARC result",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-dmarc-result"
+        },
+        {
+          "name": "Suspicious From / Reply-To domain mismatch",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-from-reply-to-domain-mismatch"
         },
         {
           "name": "Suspicious sender address with sender name rotation",
@@ -3034,6 +3082,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-extraction-of-naa-account-credentials-in-microsoft-configuration-manager"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -3076,6 +3128,10 @@
         {
           "name": "Suspicious SSO authentication",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-authentication"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -3163,14 +3219,6 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-okta-access-limit-breach"
         },
         {
-          "name": "Potential Phishing has been detected",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
-        },
-        {
-          "name": "Suspicious theme and sentiment in email",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
-        },
-        {
           "name": "User added a new device to Okta Verify instance",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/user-added-a-new-device-to-okta-verify-instance"
         }
@@ -3240,6 +3288,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -3270,6 +3322,10 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -3351,6 +3407,10 @@
         {
           "name": "Multiple uncommon SSH Servers with the same Server host key",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/multiple-uncommon-ssh-servers-with-the-same-server-host-key"
+        },
+        {
+          "name": "NGFW: Internal Host Resolved a Rare Malicious Domain",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-internal-host-resolved-a-rare-malicious-domain"
         },
         {
           "name": "Possible path traversal via HTTP request",
@@ -3462,20 +3522,28 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-user-accessed-multiple-time-consuming-websites"
         },
         {
-          "name": "Analytics enhanced NGFW - Rare External Firewall Vulnerability Threat Alert",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/analytics-enhanced-ngfw-rare-external-firewall-vulnerability-threat-alert"
-        },
-        {
-          "name": "Analytics enhanced NGFW - Rare Internal Firewall Vulnerability Threat Alert",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/analytics-enhanced-ngfw-rare-internal-firewall-vulnerability-threat-alert"
-        },
-        {
           "name": "Increase in Job-Related Site Visits",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/increase-in-job-related-site-visits"
         },
         {
           "name": "Massive upload to a rare storage or mail domain",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/massive-upload-to-a-rare-storage-or-mail-domain"
+        },
+        {
+          "name": "NGFW: External Host Attempted to Exploit an Internal Host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-external-host-attempted-to-exploit-an-internal-host"
+        },
+        {
+          "name": "NGFW: Internal Host Attempted to Exploit Another Internal Host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-internal-host-attempted-to-exploit-another-internal-host"
+        },
+        {
+          "name": "NGFW: Internal Host Generated Known Malicious Traffic",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-internal-host-generated-known-malicious-traffic"
+        },
+        {
+          "name": "NGFW: Internal Host Resolved a Rare Malicious Domain",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-internal-host-resolved-a-rare-malicious-domain"
         },
         {
           "name": "Recurring access to rare domain",
@@ -3573,6 +3641,10 @@
         {
           "name": "New FTP Server",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/new-ftp-server"
+        },
+        {
+          "name": "NGFW: Internal Host Resolved a Rare Malicious Domain",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-internal-host-resolved-a-rare-malicious-domain"
         },
         {
           "name": "NTLM Hash Harvesting",
@@ -3795,6 +3867,10 @@
         {
           "name": "Multiple network-related alerts produced by different detectors on the same host",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/multiple-network-related-alerts-produced-by-different-detectors-on-the-same-host"
+        },
+        {
+          "name": "Multiple Uncommon Remote Monitoring and Management Tool Families Written to Disk",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/multiple-uncommon-remote-monitoring-and-management-tool-families-written-to-disk"
         }
       ]
     },
@@ -3887,6 +3963,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-impossible-travel-pattern-sso"
         },
         {
+          "name": "Potential Phishing has been detected",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/potential-phishing-has-been-detected"
+        },
+        {
           "name": "SSO authentication attempt by a honey user",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/sso-authentication-attempt-by-a-honey-user"
         },
@@ -3921,6 +4001,10 @@
         {
           "name": "Suspicious SSO access from ASN",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-sso-access-from-asn"
+        },
+        {
+          "name": "Suspicious theme and sentiment in email",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-theme-and-sentiment-in-email"
         },
         {
           "name": "User attempted to connect from a suspicious country",
@@ -3966,6 +4050,10 @@
         {
           "name": "New FTP Server",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/new-ftp-server"
+        },
+        {
+          "name": "NGFW: Internal Host Resolved a Rare Malicious Domain",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ngfw-internal-host-resolved-a-rare-malicious-domain"
         },
         {
           "name": "Port Scan",
@@ -4110,8 +4198,12 @@
       "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-data-source/vmware-virtualization-servers-syslogs",
       "alerts": [
         {
-          "name": "Uncommon command changed an advanced setting on a virtualization host",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-command-changed-an-advanced-setting-on-a-virtualization-host"
+          "name": "Uncommon account or permission command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-account-or-permission-command-executed-on-an-esxi-host"
+        },
+        {
+          "name": "Uncommon command changed an advanced setting on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-command-changed-an-advanced-setting-on-an-esxi-host"
         },
         {
           "name": "Uncommon command executed on a virtualization host",
@@ -4122,32 +4214,32 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-command-was-executed-on-a-device"
         },
         {
-          "name": "Uncommon direct host configuration command executed on a virtualization host",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-direct-host-configuration-command-executed-on-a-virtualization-host"
+          "name": "Uncommon direct host configuration command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-direct-host-configuration-command-executed-on-an-esxi-host"
         },
         {
-          "name": "Uncommon direct virtual machine control command executed on a virtualization host",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-direct-virtual-machine-control-command-executed-on-a-virtualization-host"
+          "name": "Uncommon direct virtual machine control command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-direct-virtual-machine-control-command-executed-on-an-esxi-host"
         },
         {
-          "name": "Uncommon esxcli logging or time configuration command",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-esxcli-logging-or-time-configuration-command"
-        },
-        {
-          "name": "Uncommon esxcli software management command",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-esxcli-software-management-command"
-        },
-        {
-          "name": "Uncommon esxcli storage command",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-esxcli-storage-command"
-        },
-        {
-          "name": "Uncommon esxcli virtual machine or host disruption command",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-esxcli-virtual-machine-or-host-disruption-command"
+          "name": "Uncommon logging or time configuration command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-logging-or-time-configuration-command-executed-on-an-esxi-host"
         },
         {
           "name": "Uncommon NFS datastore management command executed on an ESXi host",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-nfs-datastore-management-command-executed-on-an-esxi-host"
+        },
+        {
+          "name": "Uncommon software management command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-software-management-command-executed-on-an-esxi-host"
+        },
+        {
+          "name": "Uncommon storage command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-storage-command-executed-on-an-esxi-host"
+        },
+        {
+          "name": "Uncommon virtual machine or host disruption command executed on an ESXi host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-virtual-machine-or-host-disruption-command-executed-on-an-esxi-host"
         }
       ]
     },
@@ -4392,6 +4484,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/64-bit-powershell-spawning-an-uncommon-32-bit-powershell"
         },
         {
+          "name": "A browser communicated with a rare external host",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-browser-communicated-with-a-rare-external-host"
+        },
+        {
           "name": "A browser was opened in private mode",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-browser-was-opened-in-private-mode"
         },
@@ -4456,8 +4552,16 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-process-was-executed-with-a-command-line-obfuscated-by-unicode-character-substitution"
         },
         {
+          "name": "A Python process spawned a standalone JavaScript runtime",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-python-process-spawned-a-standalone-javascript-runtime"
+        },
+        {
           "name": "A rare DLL, signed by an uncommon vendor, was hijacked into a Microsoft process",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-rare-dll-signed-by-an-uncommon-vendor-was-hijacked-into-a-microsoft-process"
+        },
+        {
+          "name": "A rare download command was followed by an interpreter execution under a terminal",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-rare-download-command-was-followed-by-an-interpreter-execution-under-a-terminal"
         },
         {
           "name": "A rare local administrator login",
@@ -4604,14 +4708,6 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/an-unsigned-process-created-scheduled-task-and-performed-an-injection"
         },
         {
-          "name": "Analytics enhanced NGFW - Rare External Firewall Vulnerability Threat Alert",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/analytics-enhanced-ngfw-rare-external-firewall-vulnerability-threat-alert"
-        },
-        {
-          "name": "Analytics enhanced NGFW - Rare Internal Firewall Vulnerability Threat Alert",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/analytics-enhanced-ngfw-rare-internal-firewall-vulnerability-threat-alert"
-        },
-        {
           "name": "AppleScript executed a shell script",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/applescript-executed-a-shell-script"
         },
@@ -4658,10 +4754,6 @@
         {
           "name": "Cloud IMDS access followed by remote token usage",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/cloud-imds-access-followed-by-remote-token-usage"
-        },
-        {
-          "name": "Command execution in a Kubernetes pod",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/command-execution-in-a-kubernetes-pod"
         }
       ]
     },
@@ -4929,6 +5021,10 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/creation-or-modification-of-the-default-command-executed-when-opening-an-application"
         },
         {
+          "name": "Credential file discovery from JavaScript scripting runtime",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/credential-file-discovery-from-javascript-scripting-runtime"
+        },
+        {
           "name": "Deletion of AD CS certificate database entries",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/deletion-of-ad-cs-certificate-database-entries"
         },
@@ -4953,16 +5049,12 @@
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/elevation-to-system-via-services"
         },
         {
+          "name": "Evil-WinRM execution",
+          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/evil-winrm-execution"
+        },
+        {
           "name": "Excessive user account lockouts",
           "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/excessive-user-account-lockouts"
-        },
-        {
-          "name": "Executable created to disk by lsass.exe",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/executable-created-to-disk-by-lsass-exe"
-        },
-        {
-          "name": "Executable or Script file written by a web server process",
-          "url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/executable-or-script-file-written-by-a-web-server-process"
         }
       ]
     }
